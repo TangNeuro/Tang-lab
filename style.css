@@ -294,3 +294,121 @@ nav a.active {
         font-size: 25px;
     }
 }
+
+/* ==================================================
+   09. Interior page headings
+   ================================================== */
+
+.page-intro {
+    padding: 80px 0 45px;
+}
+
+.page-intro h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    margin: 18px 0;
+    letter-spacing: -1.5px;
+}
+
+.page-intro p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 800px;
+}
+
+
+/* ==================================================
+   10. Publications
+   ================================================== */
+
+.publication-list {
+    padding-bottom: 70px;
+}
+
+.publication-year {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 40px;
+    padding: 35px 0;
+    border-top: 1px solid var(--border);
+}
+
+.year-heading {
+    color: var(--accent);
+    font-size: 34px;
+    margin: 0;
+}
+
+.publication-item {
+    padding: 0 0 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.publication-item:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.publication-title {
+    font-family: var(--heading-font);
+    font-size: 23px;
+    line-height: 1.45;
+    margin: 0 0 10px;
+}
+
+.publication-title a {
+    color: var(--primary);
+}
+
+.publication-title a:hover {
+    color: var(--accent);
+}
+
+.publication-authors {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 6px 0;
+}
+
+.publication-journal {
+    font-size: 15px;
+    margin: 6px 0;
+}
+
+.publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.publication-note {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 800px) {
+
+    .page-intro {
+        padding: 50px 0 30px;
+    }
+
+    .publication-year {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .year-heading {
+        font-size: 28px;
+    }
+
+    .publication-title {
+        font-size: 20px;
+    }
+}
