@@ -1,5 +1,5 @@
 /* ==================================================
-   TANG LAB | Visual identity 1.2
+   TANG LAB | Visual identity 1.3
    White / Charcoal / Vermilion
    Shared styles for all pages
    ================================================== */
@@ -219,4 +219,65 @@ nav a:hover, nav a.active { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+}
+
+
+/* 13. News and Journal Club: chronological, readable entries */
+.news-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 25px;
+}
+.news-jump a {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 3px;
+}
+.news-section {
+    border-top: 1px solid var(--border);
+    padding: 42px 0 48px;
+    scroll-margin-top: 24px;
+}
+.news-list { margin-top: 26px; }
+.news-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    gap: 38px;
+    border-top: 1px solid var(--border);
+    padding: 27px 0;
+}
+.news-entry:last-child { padding-bottom: 0; }
+.news-date {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--muted);
+    padding-top: 3px;
+}
+.news-category {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+.news-content h3 {
+    font-size: 25px;
+    margin: 0 0 12px;
+    line-height: 1.3;
+}
+.news-content p:not(.news-category) {
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+.news-content a { font-size: 17px; font-weight: 600; }
+.news-content figure { margin: 22px 0 0; }
+.news-content figure img { max-width: 100%; height: auto; }
+.journal-section { padding-bottom: 62px; }
+@media (max-width: 800px) {
+    .news-section { padding: 35px 0 40px; }
+    .news-entry { grid-template-columns: 1fr; gap: 9px; padding: 25px 0; }
+    .news-content h3 { font-size: 23px; }
+    .news-date { padding: 0; }
 }
