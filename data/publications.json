@@ -33,74 +33,6 @@
     }
   },
   {
-    "doi": "10.3389/fnins.2026.1796611",
-    "topic": "Evidence synthesis · Overview and meta-analysis",
-    "pmid": "42973578",
-    "verified_metadata": {
-      "date": [
-        2026,
-        10,
-        19
-      ],
-      "journal": "Frontiers in Neuroscience",
-      "volume": "20",
-      "issue": "",
-      "pages": "1796611",
-      "title": "Acupuncture for vascular dementia: an overview of systematic reviews and meta-analysis",
-      "authors": [
-        "Yihao Chen",
-        "Yuqing Fan",
-        "Yichun Wang",
-        "Xin Li",
-        "Huize Lin",
-        "Xue Li",
-        "Xiaorong Tang",
-        "Nenggui Xu",
-        "Zhennan Wu"
-      ],
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42973578/",
-      "language": "en"
-    }
-  },
-  {
-    "doi": "10.2147/NDT.S608205",
-    "topic": "Clinical research · Study protocol",
-    "pmid": "42306174",
-    "verified_metadata": {
-      "date": [
-        2026,
-        6,
-        11
-      ],
-      "journal": "Neuropsychiatric Disease and Treatment",
-      "volume": "22",
-      "issue": "",
-      "pages": "608205",
-      "title": "Acupuncture for Early Parkinson’s Motor Symptoms: A Multicenter Randomized Controlled Trial Protocol",
-      "authors": [
-        "Jiewen Zhang",
-        "Yici Xie",
-        "Weixin Huang",
-        "Junshang Wu",
-        "Lubao Feng",
-        "Hongtao Li",
-        "Xinyan Jia",
-        "Xie Zhang",
-        "Xiaorong Tang",
-        "Fangfei Yu",
-        "Zhengni Dong",
-        "Shaoyang Cui",
-        "Wenhao Liu",
-        "Xiaodong Zhu",
-        "Zining Guo",
-        "Nenggui Xu",
-        "Lin Wang"
-      ],
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42306174/",
-      "language": "en"
-    }
-  },
-  {
     "doi": "10.3791/71017",
     "topic": "Experimental neuroscience · Methods",
     "pmid": "42296168",
@@ -160,7 +92,12 @@
       ],
       "source_url": "https://link.springer.com/article/10.1007/s12035-025-05420-4",
       "language": "en",
-      "note": "Online 6 December 2025; final volume citation is 2026."
+      "note": "Online 6 December 2025; final volume citation is 2026.",
+      "online_date": [
+        2025,
+        12,
+        6
+      ]
     }
   },
   {

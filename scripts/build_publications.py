@@ -1,5 +1,6 @@
 """Generate a review-only Publications draft from verified metadata and new Crossref DOI entries."""
 from collections import defaultdict
+from datetime import date as calendar_date
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -114,8 +115,12 @@ def normalize(entry, item):
         name = text(name)
         if name and name not in authors:
             authors.append(name)
+    online = item.get('published-online', {}).get('date-parts', [[]])[0]
+    # An incomplete online date cannot establish an exact online publication date.
+    online_date = earlier_online_date(online, date) if len(online) == 3 else None
     return {
         'doi': doi, 'title': title, 'authors': authors, 'journal': journal,
+        'online_date': online_date,
         'date': date, 'volume': text(item.get('volume')), 'issue': text(item.get('issue')),
         'pages': text(item.get('page') or item.get('article-number')),
         'topic': text(entry.get('topic')), 'pmid': str(entry.get('pmid') or ''),
@@ -130,6 +135,16 @@ def checked_url(value):
     if parsed.scheme != 'https' or not parsed.netloc or parsed.username or parsed.password:
         raise ValueError(f'Expected a public HTTPS source URL: {value}')
     return value
+
+
+def earlier_online_date(value, citation_date):
+    """Only use an exact, valid online date when it precedes the citation year."""
+    if value is None:
+        return None
+    if not isinstance(value, list) or len(value) != 3 or not all(type(x) is int for x in value):
+        raise ValueError('Online publication date must contain three integers')
+    calendar_date(*value)
+    return value if value[0] < citation_date[0] else None
 
 
 def reviewed_record(entry):
@@ -155,6 +170,7 @@ def reviewed_record(entry):
         'issue': text(item.get('issue')), 'pages': text(item.get('pages')),
         'source_url': source_url, 'language': text(item.get('language')),
         'note': text(item.get('note')),
+        'online_date': earlier_online_date(item.get('online_date'), date),
         'correction_url': checked_url(item.get('correction_url')),
     }
 
@@ -177,6 +193,11 @@ def article(record):
         locator += ('(' + record['issue'] + ')') if record['volume'] else ';(' + record['issue'] + ')'
     if record['pages']:
         locator += ':' + record['pages']
+    online_date = record.get('online_date')
+    online_note = ''
+    if online_date:
+        online = calendar_date(*online_date)
+        online_note = ' Published online: ' + str(online.day) + online.strftime(' %B %Y') + '.'
     authors = ', '.join(bold_name(name) for name in record['authors'])
     lines = ['                    <article class="publication-item">']
     if record['topic']:
@@ -184,7 +205,7 @@ def article(record):
     lines += [
         f'                        <h3 class="publication-title"><a href="{e(link)}">{e(record["title"])}</a></h3>',
         f'                        <p class="publication-authors">{authors}.</p>',
-        f'                        <p class="publication-journal"><em>{e(record["journal"])}</em>. {e(locator)}.</p>',
+        f'                        <p class="publication-journal"><em>{e(record["journal"])}</em>. {e(locator)}.{e(online_note)}</p>',
     ]
     links = f'<a href="{e(link)}">DOI &rarr;</a>' if doi else f'<a href="{e(link)}">Journal issue &rarr;</a>'
     if record['pmid']:
@@ -199,8 +220,11 @@ def article(record):
 
 def render_list(records):
     groups = defaultdict(list)
-    for record in sorted(records, key=lambda r: tuple(r['date']), reverse=True):
-        groups[record['date'][0]].append(record)
+    def archive_date(record):
+        return record.get('online_date') or record['date']
+
+    for record in sorted(records, key=lambda r: tuple(archive_date(r)), reverse=True):
+        groups[archive_date(record)[0]].append(record)
     sections = []
     for year, group in groups.items():
         sections.append('\n'.join([
