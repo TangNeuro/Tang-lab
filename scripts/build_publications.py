@@ -97,9 +97,18 @@ def normalize(entry, item):
         name = text(author.get('name')) or text(' '.join(filter(None, [author.get('given'), author.get('family')])))
         if not name:
             raise ValueError(f'Empty author name: {doi}')
+       
         authors.append(name)
     if not title or not journal or not date or not authors:
         raise ValueError(f'Missing required title, journal, publication year or authors: {doi}')
+    # Apply verified author name corrections.
+    overrides = entry.get('author_name_overrides', {})
+    authors = [text(overrides.get(name, name)) for name in authors]
+    # Restore missing individual or group authors.
+    for name in entry.get('additional_authors', []):
+        name = text(name)
+        if name and name not in authors:
+            authors.append(name)
     return {
         'doi': doi, 'title': title, 'authors': authors, 'journal': journal,
         'date': date, 'volume': text(item.get('volume')), 'issue': text(item.get('issue')),

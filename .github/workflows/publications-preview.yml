@@ -25,7 +25,7 @@ jobs:
         run: python scripts/build_publications.py
 
       - name: Upload preview for review
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: publications-preview
           path: preview/
