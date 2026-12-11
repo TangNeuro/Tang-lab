@@ -1,0 +1,33 @@
+name: Publications preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Generate draft publication page
+        run: python scripts/build_publications.py
+
+      - name: Upload preview for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: publications-preview
+          path: preview/
+          if-no-files-found: error
+          retention-days: 7
