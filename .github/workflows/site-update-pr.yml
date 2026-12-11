@@ -1,0 +1,75 @@
+name: Website update PR
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/publications.json'
+      - 'data/news.json'
+      - 'data/people.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-update-pr
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out main at triggering commit
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate website pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_publications.py
+          python scripts/build_content.py
+          cp preview/publications.html publications.html
+          cp content-preview/index.html index.html
+          cp content-preview/news.html news.html
+          cp content-preview/people.html people.html
+      - name: Create review pull request if pages changed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pages=(publications.html index.html news.html people.html)
+          git add -- "${pages[@]}"
+          if git diff --cached --quiet; then
+            echo 'No generated page changes. No pull request needed.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --check
+          git diff --cached --stat
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo 'Main has changed since this run started. Run again on the latest main.'
+            exit 1
+          fi
+          branch="automation/site-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate website pages from JSON data'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          pr=$(gh pr create --base main --head "$branch" \
+            --title 'Update generated website pages' \
+            --body "Generated from main commit $GITHUB_SHA. Review the HTML changes, author names, publication dates, and links before merging. If a newer website update PR exists, review the latest one instead. No automatic merge.")
+          printf 'Review pull request: %s\n' "$pr" | tee -a "$GITHUB_STEP_SUMMARY"
