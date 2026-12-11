@@ -1,10 +1,10 @@
-"""Generate a review-only Publications draft from approved Crossref DOI entries."""
+"""Generate a review-only Publications draft from verified metadata and new Crossref DOI entries."""
 from collections import defaultdict
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 import json
 import re
@@ -42,15 +42,22 @@ def load_entries(path):
         raise ValueError('publications.json must be a nonempty JSON list')
     seen = set()
     for entry in entries:
-        doi = doi_key(entry['doi'])
-        if not re.fullmatch(r'10\.\d{4,9}/\S+', doi):
-            raise ValueError(f'Invalid DOI: {doi}')
-        if doi in seen:
-            raise ValueError(f'Duplicate DOI: {doi}')
-        seen.add(doi)
+        doi = doi_key(entry.get('doi', ''))
+        verified = entry.get('verified_metadata')
+        if doi:
+            if not re.fullmatch(r'10\.\d{4,9}/\S+', doi):
+                raise ValueError(f'Invalid DOI: {doi}')
+            key = doi
+        elif isinstance(verified, dict) and verified.get('title') and verified.get('source_url'):
+            key = 'manual:' + str(verified['title']).strip().casefold()
+        else:
+            raise ValueError('Every entry needs a DOI or verified metadata with a source link')
+        if key in seen:
+            raise ValueError(f'Duplicate publication: {key}')
+        seen.add(key)
         entry['doi'] = doi
         if entry.get('pmid') and not re.fullmatch(r'\d+', str(entry['pmid'])):
-            raise ValueError(f'Invalid PubMed ID for {doi}')
+            raise ValueError(f'Invalid PubMed ID for {key}')
     return entries
 
 
@@ -97,14 +104,12 @@ def normalize(entry, item):
         name = text(author.get('name')) or text(' '.join(filter(None, [author.get('given'), author.get('family')])))
         if not name:
             raise ValueError(f'Empty author name: {doi}')
-       
         authors.append(name)
     if not title or not journal or not date or not authors:
         raise ValueError(f'Missing required title, journal, publication year or authors: {doi}')
-    # Apply verified author name corrections.
+    # Preserve support for the corrections introduced in Lesson 10.1.
     overrides = entry.get('author_name_overrides', {})
     authors = [text(overrides.get(name, name)) for name in authors]
-    # Restore missing individual or group authors.
     for name in entry.get('additional_authors', []):
         name = text(name)
         if name and name not in authors:
@@ -117,21 +122,59 @@ def normalize(entry, item):
     }
 
 
+def checked_url(value):
+    if not value:
+        return ''
+    value = str(value).strip()
+    parsed = urlsplit(value)
+    if parsed.scheme != 'https' or not parsed.netloc or parsed.username or parsed.password:
+        raise ValueError(f'Expected a public HTTPS source URL: {value}')
+    return value
+
+
+def reviewed_record(entry):
+    """Keep manually verified records stable; only new DOI-only entries require Crossref."""
+    item = entry['verified_metadata']
+    date = item.get('date')
+    if (not isinstance(date, list) or len(date) != 3 or
+            not all(type(x) is int for x in date) or
+            not (1900 <= date[0] <= 2100 and 0 <= date[1] <= 12 and 0 <= date[2] <= 31)):
+        raise ValueError(f'Invalid reviewed date: {entry.get("doi")}')
+    raw_authors = item.get('authors')
+    if not isinstance(raw_authors, list) or not all(isinstance(x, str) for x in raw_authors):
+        raise ValueError('Reviewed authors must be a list of strings')
+    authors = [text(x) for x in raw_authors]
+    title, journal = text(item.get('title')), text(item.get('journal'))
+    source_url = checked_url(item.get('source_url'))
+    if not title or not journal or not authors or not all(authors) or not source_url:
+        raise ValueError(f'Incomplete reviewed record: {entry.get("doi")}')
+    return {
+        'doi': entry['doi'], 'pmid': str(entry.get('pmid') or ''),
+        'topic': text(entry.get('topic')), 'title': title, 'journal': journal,
+        'authors': authors, 'date': date, 'volume': text(item.get('volume')),
+        'issue': text(item.get('issue')), 'pages': text(item.get('pages')),
+        'source_url': source_url, 'language': text(item.get('language')),
+        'note': text(item.get('note')),
+        'correction_url': checked_url(item.get('correction_url')),
+    }
+
+
 def bold_name(name):
     # Exact normalized matches only; do not guess author identity from initials.
     normalized = re.sub(r'[\s-]+', '', name).casefold()
-    return f'<strong>{escape(name)}</strong>' if normalized in ('xiaorongtang', 'tangxiaorong') else escape(name)
+    return f'<strong>{escape(name)}</strong>' if normalized in ('xiaorongtang', 'tangxiaorong', '\u6c64\u5c0f\u8363') else escape(name)
 
 
 def article(record):
     e = escape
-    link = 'https://doi.org/' + quote(record['doi'], safe='/')
+    doi = record.get('doi', '')
+    link = ('https://doi.org/' + quote(doi, safe='/')) if doi else record.get('source_url', '')
     year = record['date'][0]
     locator = str(year)
     if record['volume']:
         locator += ';' + record['volume']
     if record['issue']:
-        locator += '(' + record['issue'] + ')'
+        locator += ('(' + record['issue'] + ')') if record['volume'] else ';(' + record['issue'] + ')'
     if record['pages']:
         locator += ':' + record['pages']
     authors = ', '.join(bold_name(name) for name in record['authors'])
@@ -143,9 +186,13 @@ def article(record):
         f'                        <p class="publication-authors">{authors}.</p>',
         f'                        <p class="publication-journal"><em>{e(record["journal"])}</em>. {e(locator)}.</p>',
     ]
-    links = f'<a href="{e(link)}">DOI &rarr;</a>'
+    links = f'<a href="{e(link)}">DOI &rarr;</a>' if doi else f'<a href="{e(link)}">Journal issue &rarr;</a>'
     if record['pmid']:
         links += f'<a href="https://pubmed.ncbi.nlm.nih.gov/{e(record["pmid"])}/">PubMed &rarr;</a>'
+    if record.get('source_url') and not record.get('pmid') and doi:
+        links += f'<a href="{e(record["source_url"])}">Journal &rarr;</a>'
+    if record.get('correction_url'):
+        links += f'<a href="{e(record["correction_url"])}">Correction &rarr;</a>'
     lines += [f'                        <div class="publication-links">{links}</div>', '                    </article>']
     return '\n'.join(lines)
 
@@ -179,9 +226,14 @@ def main():
     template = (ROOT / 'publications.html').read_text(encoding='utf-8')
     records = []
     for entry in entries:
-        print(f'Fetching {entry["doi"]}', flush=True)
-        records.append(normalize(entry, fetch_crossref(entry['doi'])))
-        time.sleep(0.3)
+        if entry.get('verified_metadata'):
+            record = reviewed_record(entry)
+            print(f'Using reviewed record: {record["title"]}', flush=True)
+            records.append(record)
+        else:
+            print(f'Fetching {entry["doi"]}', flush=True)
+            records.append(normalize(entry, fetch_crossref(entry['doi'])))
+            time.sleep(0.3)
     page = render_page(template, records)
     out = ROOT / 'preview'
     out.mkdir(exist_ok=True)

@@ -1,39 +1,828 @@
-
 [
+  {
+    "doi": "10.1016/j.ibneur.2026.10.007",
+    "topic": "Bibliometric analysis",
+    "pmid": "42990607",
+    "verified_metadata": {
+      "date": [
+        2026,
+        12,
+        0
+      ],
+      "journal": "IBRO Neuroscience Reports",
+      "volume": "21",
+      "issue": "",
+      "pages": "1037-1044",
+      "title": "A bibliometric analysis of Piezo2 channel research",
+      "authors": [
+        "Wenwen Zhang",
+        "Siyun Chen",
+        "Shumin Lin",
+        "Guannan Cheng",
+        "Wenqing Peng",
+        "Zining Guo",
+        "Lin Wang",
+        "Jian Sun",
+        "Nenggui Xu",
+        "Bin Guo",
+        "Bingqing Jiao",
+        "Xiaorong Tang"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42990607/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.3389/fnins.2026.1796611",
+    "topic": "Evidence synthesis · Overview and meta-analysis",
+    "pmid": "42973578",
+    "verified_metadata": {
+      "date": [
+        2026,
+        10,
+        19
+      ],
+      "journal": "Frontiers in Neuroscience",
+      "volume": "20",
+      "issue": "",
+      "pages": "1796611",
+      "title": "Acupuncture for vascular dementia: an overview of systematic reviews and meta-analysis",
+      "authors": [
+        "Yihao Chen",
+        "Yuqing Fan",
+        "Yichun Wang",
+        "Xin Li",
+        "Huize Lin",
+        "Xue Li",
+        "Xiaorong Tang",
+        "Nenggui Xu",
+        "Zhennan Wu"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42973578/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.2147/NDT.S608205",
+    "topic": "Clinical research · Study protocol",
+    "pmid": "42306174",
+    "verified_metadata": {
+      "date": [
+        2026,
+        6,
+        11
+      ],
+      "journal": "Neuropsychiatric Disease and Treatment",
+      "volume": "22",
+      "issue": "",
+      "pages": "608205",
+      "title": "Acupuncture for Early Parkinson’s Motor Symptoms: A Multicenter Randomized Controlled Trial Protocol",
+      "authors": [
+        "Jiewen Zhang",
+        "Yici Xie",
+        "Weixin Huang",
+        "Junshang Wu",
+        "Lubao Feng",
+        "Hongtao Li",
+        "Xinyan Jia",
+        "Xie Zhang",
+        "Xiaorong Tang",
+        "Fangfei Yu",
+        "Zhengni Dong",
+        "Shaoyang Cui",
+        "Wenhao Liu",
+        "Xiaodong Zhu",
+        "Zining Guo",
+        "Nenggui Xu",
+        "Lin Wang"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42306174/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.3791/71017",
+    "topic": "Experimental neuroscience · Methods",
+    "pmid": "42296168",
+    "verified_metadata": {
+      "date": [
+        2026,
+        5,
+        29
+      ],
+      "journal": "Journal of Visualized Experiments",
+      "volume": "",
+      "issue": "231",
+      "pages": "",
+      "title": "An Integrated Method for Photothrombotic Stroke Modeling and In Vivo Optrode Recording of Neuronal and Astrocytic Activity in Behaving Mice",
+      "authors": [
+        "Siyun Chen",
+        "Wenwen Zhang",
+        "Zhuorui Huang",
+        "Jiahui Zhang",
+        "Wenkun Huang",
+        "Yunyao Zheng",
+        "Kangwen Ming",
+        "Lin Yu",
+        "Wei Yi",
+        "Xiaorong Tang"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42296168/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.1007/s12035-025-05420-4",
+    "topic": "Multi-omics and Mendelian randomization",
+    "pmid": "41351645",
+    "verified_metadata": {
+      "date": [
+        2026,
+        1,
+        0
+      ],
+      "journal": "Molecular Neurobiology",
+      "volume": "63",
+      "issue": "1",
+      "pages": "263",
+      "title": "Identification of Mitochondria-Related Genes Associated with Stroke Risk Through Multi-omics Summary Data-Based MR Analysis",
+      "authors": [
+        "Xiaorong Tang",
+        "Guannan Cheng",
+        "Siyun Chen",
+        "Lulu Yao",
+        "Liming Lu",
+        "Chenwei Shen",
+        "Lubao Feng",
+        "Wenwen Zhang",
+        "Nenggui Xu",
+        "Lin Wang"
+      ],
+      "source_url": "https://link.springer.com/article/10.1007/s12035-025-05420-4",
+      "language": "en",
+      "note": "Online 6 December 2025; final volume citation is 2026."
+    }
+  },
+  {
+    "doi": "10.1016/j.wjam.2026.02.001",
+    "topic": "Experimental neuroscience · Neurovascular repair",
+    "verified_metadata": {
+      "date": [
+        2026,
+        0,
+        0
+      ],
+      "journal": "World Journal of Acupuncture-Moxibustion",
+      "volume": "36",
+      "issue": "2",
+      "pages": "197-207",
+      "title": "Post-stroke electroacupuncture promotes cerebrovascular repair in the peri-infarct cortex of ischemic stroke mice",
+      "authors": [
+        "Yun-shi LIN",
+        "Rui ZHANG",
+        "Ji-qin XIANG",
+        "Xin LI",
+        "An-xin ZHANG",
+        "Xiao-rong TANG",
+        "Lin WANG",
+        "Neng-gui XU",
+        "Rong-rong TAO"
+      ],
+      "source_url": "https://sjja.cbpt.cnki.net/portal/journal/portal/client/paper/ad65916e0aed8b8f30e6d367ef60b81a",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.1523/ENEURO.0362-24.2024",
+    "topic": "Experimental neuroscience",
+    "pmid": "39500572",
+    "verified_metadata": {
+      "date": [
+        2024,
+        11,
+        14
+      ],
+      "journal": "eNeuro",
+      "volume": "11",
+      "issue": "11",
+      "pages": "ENEURO.0362-24.2024",
+      "title": "Prenatal Exposure to MAM Impairs mPFC and Hippocampal Inhibitory Function in Mice during Adolescence and Adulthood",
+      "authors": [
+        "Zhiyin He",
+        "Qian He",
+        "Xiaorong Tang",
+        "Keni Huang",
+        "Yiwen Lin",
+        "Jianrui Xu",
+        "Qiliang Chen",
+        "Nenggui Xu",
+        "Lulu Yao"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/39500572/",
+      "language": "en"
+    }
+  },
+  {
+    "topic": "Chinese-language article · Research methodology",
+    "verified_metadata": {
+      "date": [
+        2024,
+        10,
+        0
+      ],
+      "journal": "广州中医药大学学报",
+      "volume": "41",
+      "issue": "10",
+      "pages": "2727-2733",
+      "title": "针灸学科基础研究的现状分析与对策思考",
+      "authors": [
+        "汤小荣",
+        "陈思韵",
+        "袁伟华",
+        "孙健",
+        "刘爱军",
+        "陆丽明",
+        "唐纯志",
+        "许能贵"
+      ],
+      "source_url": "https://globe.wanfangdata.com.hk/app/knowledge/journal/gzzyydxxb/2024/10",
+      "language": "zh",
+      "note": "Verified against the journal issue listing in Wanfang; DOI not established. Link goes to the issue contents."
+    }
+  },
+  {
+    "doi": "10.7326/M23-2721",
+    "topic": "Clinical research · Randomized controlled trial",
+    "pmid": "38976882",
+    "verified_metadata": {
+      "date": [
+        2024,
+        8,
+        0
+      ],
+      "journal": "Annals of Internal Medicine",
+      "volume": "177",
+      "issue": "8",
+      "pages": "1039-1047",
+      "title": "Effect of Acupuncture for Methadone Reduction: A Randomized Clinical Trial",
+      "authors": [
+        "Liming Lu",
+        "Chen Chen",
+        "Yiming Chen",
+        "Yu Dong",
+        "Rouhao Chen",
+        "Xiaojing Wei",
+        "Chenyang Tao",
+        "Cui Li",
+        "Yuting Wang",
+        "Baochao Fan",
+        "Xiaorong Tang",
+        "Shichao Xu",
+        "Zhiqiu He",
+        "Guodong Mo",
+        "Yiliang Liu",
+        "Hong Gu",
+        "Xiang Li",
+        "Fang Cao",
+        "Hongxia Xu",
+        "Yuqing Zhang",
+        "Guowei Li",
+        "Xinxia Liu",
+        "Jingchun Zeng",
+        "Chunzhi Tang",
+        "Nenggui Xu"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/38976882/",
+      "language": "en",
+      "note": "Correction: https://doi.org/10.7326/ANNALS-25-04162 (not counted as a separate research paper).",
+      "correction_url": "https://doi.org/10.7326/ANNALS-25-04162"
+    }
+  },
   {
     "doi": "10.1016/j.isci.2024.109695",
     "topic": "Experimental neuroscience",
-    "pmid": "38680657"
+    "pmid": "38680657",
+    "verified_metadata": {
+      "title": "Pyramidal and parvalbumin neurons modulate the process of electroacupuncture stimulation for stroke rehabilitation",
+      "authors": [
+        "Xiaorong Tang",
+        "Jiahui Shi",
+        "Shumin Lin",
+        "Zhiyin He",
+        "Shuai Cui",
+        "Wenhui Di",
+        "Siyun Chen",
+        "Junshang Wu",
+        "Si Yuan",
+        "Qiuping Ye",
+        "Xiaoyun Yang",
+        "Ying Shang",
+        "Zhaoxiang Zhang",
+        "Lin Wang",
+        "Liming Lu",
+        "Chunzhi Tang",
+        "Nenggui Xu",
+        "Lulu Yao"
+      ],
+      "journal": "iScience",
+      "date": [
+        2024,
+        5,
+        0
+      ],
+      "volume": "27",
+      "issue": "5",
+      "pages": "109695",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/38680657/",
+      "language": "en"
+    }
   },
   {
-    "doi": "10.1136/bmjopen-2021-056803",
-    "topic": "Evidence synthesis",
-    "pmid": "35667716",
-    "author_name_overrides": {
-      "Jing chun Zeng": "Jing Chun Zeng"
+    "doi": "10.1111/cns.14457",
+    "topic": "Experimental neuroscience",
+    "pmid": "37718934",
+    "verified_metadata": {
+      "date": [
+        2024,
+        3,
+        0
+      ],
+      "journal": "CNS Neuroscience & Therapeutics",
+      "volume": "30",
+      "issue": "3",
+      "pages": "e14457",
+      "title": "Role of TRPV1 in electroacupuncture-mediated signal to the primary sensory cortex during regulation of the swallowing function",
+      "authors": [
+        "Si Yuan",
+        "Bo Qiu",
+        "Ying Liang",
+        "Bing Deng",
+        "Jing Xu",
+        "Xiaorong Tang",
+        "Junshang Wu",
+        "Sheng Zhou",
+        "Zeli Li",
+        "Hongzhu Li",
+        "Qiuping Ye",
+        "Lin Wang",
+        "Shuai Cui",
+        "Chunzhi Tang",
+        "Wei Yi",
+        "Lulu Yao",
+        "Nenggui Xu"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/37718934/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.13702/j.1000-0607.20230613",
+    "topic": "Chinese-language article · Experimental neuroscience",
+    "pmid": "38146245",
+    "verified_metadata": {
+      "date": [
+        2023,
+        12,
+        25
+      ],
+      "journal": "针刺研究 (Acupuncture Research)",
+      "volume": "48",
+      "issue": "12",
+      "pages": "1227-1235",
+      "title": "电针预处理对缺血性中风小鼠早期小胶质细胞及血清炎性因子的影响",
+      "authors": [
+        "焦冰清",
+        "骆建宇",
+        "姚露露",
+        "林舒敏",
+        "霍清伟",
+        "许沁",
+        "许能贵",
+        "汤小荣"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/38146245/",
+      "language": "zh"
+    }
+  },
+  {
+    "doi": "10.1523/ENEURO.0234-23.2023",
+    "topic": "Experimental neuroscience",
+    "pmid": "37977825",
+    "verified_metadata": {
+      "date": [
+        2023,
+        12,
+        5
+      ],
+      "journal": "eNeuro",
+      "volume": "10",
+      "issue": "12",
+      "pages": "ENEURO.0234-23.2023",
+      "title": "The Role of Perineuronal Nets in the Contralateral Hemisphere in the Electroacupuncture-Mediated Rehabilitation of Poststroke Dysphagia Mice",
+      "authors": [
+        "Si Yuan",
+        "Jiahui Shi",
+        "Xiaorong Tang",
+        "Bing Deng",
+        "Zhennan Wu",
+        "Bo Qiu",
+        "Shumin Lin",
+        "Chang Ji",
+        "Lin Wang",
+        "Shuai Cui",
+        "Nenggui Xu",
+        "Lulu Yao"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/37977825/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.3389/fnbeh.2023.1163718",
+    "topic": "Evidence synthesis · Meta-analysis and mechanisms",
+    "pmid": "37200784",
+    "verified_metadata": {
+      "date": [
+        2023,
+        5,
+        2
+      ],
+      "journal": "Frontiers in Behavioral Neuroscience",
+      "volume": "17",
+      "issue": "",
+      "pages": "1163718",
+      "title": "Efficacy and underlying mechanisms of acupuncture therapy for PTSD: evidence from animal and clinical studies",
+      "authors": [
+        "Xiaorong Tang",
+        "Shumin Lin",
+        "Danwei Fang",
+        "Binjing Lin",
+        "Lulu Yao",
+        "Lin Wang",
+        "Qin Xu",
+        "Liming Lu",
+        "Nenggui Xu"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/37200784/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.1038/s41467-023-36448-6",
+    "topic": "Experimental neuroscience · Neural circuits",
+    "pmid": "36781899",
+    "verified_metadata": {
+      "date": [
+        2023,
+        2,
+        13
+      ],
+      "journal": "Nature Communications",
+      "volume": "14",
+      "issue": "1",
+      "pages": "810",
+      "title": "Electroacupuncture improves swallowing function in a post-stroke dysphagia mouse model by activating the motor cortex inputs to the nucleus tractus solitarii through the parabrachial nuclei",
+      "authors": [
+        "Lulu Yao",
+        "Qiuping Ye",
+        "Yun Liu",
+        "Shuqi Yao",
+        "Si Yuan",
+        "Qin Xu",
+        "Bing Deng",
+        "Xiaorong Tang",
+        "Jiahui Shi",
+        "Jianyu Luo",
+        "Junshang Wu",
+        "Zhennan Wu",
+        "Jianhua Liu",
+        "Chunzhi Tang",
+        "Lin Wang",
+        "Nenggui Xu"
+      ],
+      "source_url": "https://www.nature.com/articles/s41467-023-36448-6",
+      "language": "en"
     }
   },
   {
     "doi": "10.1136/bmj-2021-067475",
     "topic": "Clinical evidence and policy · Analysis",
-    "pmid": "35217525"
+    "pmid": "35217525",
+    "verified_metadata": {
+      "title": "Evidence on acupuncture therapies is underused in clinical practice and health policy",
+      "authors": [
+        "Liming Lu",
+        "Yuqing Zhang",
+        "Xiaorong Tang",
+        "Shuqi Ge",
+        "Hao Wen",
+        "Jingchun Zeng",
+        "Lai Wang",
+        "Zhao Zeng",
+        "Gabriel Rada",
+        "Camila Ávila",
+        "Camilo Vergara",
+        "Yuyuan Tang",
+        "Peiming Zhang",
+        "Rouhao Chen",
+        "Yu Dong",
+        "Xiaojing Wei",
+        "Wen Luo",
+        "Lin Wang",
+        "Gordon Guyatt",
+        "Chunzhi Tang",
+        "Nenggui Xu"
+      ],
+      "journal": "BMJ",
+      "date": [
+        2022,
+        2,
+        25
+      ],
+      "volume": "376",
+      "issue": "",
+      "pages": "e067475",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35217525/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.1136/bmj-2022-070533",
+    "topic": "Clinical practice guidelines · Analysis",
+    "pmid": "35217506",
+    "verified_metadata": {
+      "date": [
+        2022,
+        2,
+        25
+      ],
+      "journal": "BMJ",
+      "volume": "376",
+      "issue": "",
+      "pages": "e070533",
+      "title": "Increasing the usefulness of acupuncture guideline recommendations",
+      "authors": [
+        "Yu-Qing Zhang",
+        "Liming Lu",
+        "Nenggui Xu",
+        "Xiaorong Tang",
+        "Xiaoshuang Shi",
+        "Alonso Carrasco-Labra",
+        "Holger Schünemann",
+        "Yaolong Chen",
+        "Jun Xia",
+        "Guang Chen",
+        "Jianping Liu",
+        "Baoyan Liu",
+        "Jiyao Wang",
+        "Amir Qaseem",
+        "Xianghong Jing",
+        "Gordon Guyatt",
+        "Hong Zhao"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35217506/",
+      "language": "en"
+    }
   },
   {
     "doi": "10.3389/fnbeh.2022.808789",
     "topic": "Human neurophysiology",
-    "pmid": "35283740"
+    "pmid": "35283740",
+    "verified_metadata": {
+      "title": "Effect of Electro-Acupuncture on Lateralization of the Human Swallowing Motor Cortex Excitability by Navigation-Transcranial Magnetic Stimulation-Electromyography",
+      "authors": [
+        "Xiaorong Tang",
+        "Mindong Xu",
+        "Jiayi Zhao",
+        "Jiahui Shi",
+        "Yingyu Zi",
+        "Jianlu Wu",
+        "Jing Xu",
+        "Yanling Yu",
+        "LuLu Yao",
+        "Jiayin Ou",
+        "Yitong Li",
+        "Shuqi Yao",
+        "Hang Lv",
+        "Liming Lu",
+        "Nenggui Xu",
+        "Lin Wang"
+      ],
+      "journal": "Frontiers in Behavioral Neuroscience",
+      "date": [
+        2022,
+        2,
+        24
+      ],
+      "volume": "16",
+      "issue": "",
+      "pages": "808789",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35283740/",
+      "language": "en"
+    }
   },
   {
     "doi": "10.1136/bmjopen-2021-058834",
-    "topic": "Clinical practice guidelines",
-    "pmid": "35210347"
+    "topic": "Clinical practice guidelines · Systematic survey",
+    "pmid": "35210347",
+    "verified_metadata": {
+      "title": "Characteristics and quality of clinical practice guidelines addressing acupuncture interventions: a systematic survey of 133 guidelines and 433 acupuncture recommendations",
+      "authors": [
+        "Xiaorong Tang",
+        "Xiaoshuang Shi",
+        "Hong Zhao",
+        "Liming Lu",
+        "Ze Chen",
+        "Yixuan Feng",
+        "Lanping Liu",
+        "Ruihua Duan",
+        "Pingping Zhang",
+        "Yuqin Xu",
+        "Shuo Cui",
+        "Fen Gong",
+        "Jingwen Fei",
+        "Neng-Gui Xu",
+        "Xianghong Jing",
+        "Gordon Guyatt",
+        "Yu-Qing Zhang"
+      ],
+      "journal": "BMJ Open",
+      "date": [
+        2022,
+        2,
+        0
+      ],
+      "volume": "12",
+      "issue": "2",
+      "pages": "e058834",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35210347/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.3389/fneur.2021.772373",
+    "topic": "Systematic review and dose-response meta-analysis",
+    "pmid": "35145466",
+    "verified_metadata": {
+      "date": [
+        2022,
+        1,
+        25
+      ],
+      "journal": "Frontiers in Neurology",
+      "volume": "12",
+      "issue": "",
+      "pages": "772373",
+      "title": "Cigarette Smoking and Risk of Different Pathologic Types of Stroke: A Systematic Review and Dose-Response Meta-Analysis",
+      "authors": [
+        "Jianyu Luo",
+        "Xiaorong Tang",
+        "Fan Li",
+        "Hao Wen",
+        "Lin Wang",
+        "Shuqi Ge",
+        "Chunzhi Tang",
+        "Nenggui Xu",
+        "Liming Lu"
+      ],
+      "source_url": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2021.772373/full",
+      "language": "en",
+      "note": "Published 25 January 2022; volume 12 is labelled 2021. Citation year follows the publisher."
+    }
   },
   {
     "doi": "10.1016/j.jclinepi.2021.05.021",
-    "topic": "Reporting standards",
+    "topic": "Reporting standards · Guideline extension",
     "pmid": "34091023",
-    "additional_authors": [
-      "RIGHT (Reporting Items for Practice Guidelines in Healthcare) for Acupuncture Working Group"
-    ]
+    "verified_metadata": {
+      "title": "RIGHT for acupuncture: An extension of the RIGHT statement for clinical practice guidelines on acupuncture",
+      "authors": [
+        "Chunzhi Tang",
+        "Yuting Duan",
+        "Yu Zhang",
+        "Yuqing Zhang",
+        "Ze Chen",
+        "Xiaorong Tang",
+        "Jingchun Zeng",
+        "David Riley",
+        "Myeong Soo Lee",
+        "Yong-Suk Kim",
+        "Hong Zhao",
+        "Gaetano Marrone",
+        "Xiaoshu Zhu",
+        "Shuqi Ge",
+        "Hao Wen",
+        "Weixuan Zhao",
+        "Xiaoyan Zheng",
+        "Ioannis Solos",
+        "Yaolong Chen",
+        "Gordon Guyatt",
+        "Liming Lu",
+        "Nenggui Xu",
+        "RIGHT (Reporting Items for Practice Guidelines in Healthcare) for Acupuncture Working Group"
+      ],
+      "journal": "Journal of Clinical Epidemiology",
+      "date": [
+        2021,
+        11,
+        0
+      ],
+      "volume": "139",
+      "issue": "",
+      "pages": "330-339",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/34091023/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.1016/j.wneu.2020.04.042",
+    "topic": "Experimental neuroscience",
+    "pmid": "32311563",
+    "verified_metadata": {
+      "date": [
+        2020,
+        7,
+        0
+      ],
+      "journal": "World Neurosurgery",
+      "volume": "139",
+      "issue": "",
+      "pages": "e455-e462",
+      "title": "Involvement of Hippocampal AMPA Receptors in Electroacupuncture Attenuating Depressive-Like Behaviors and Regulating Synaptic Proteins in Rats Subjected to Chronic Unpredictable Mild Stress",
+      "authors": [
+        "Li Jiang",
+        "Hao Zhang",
+        "Junhe Zhou",
+        "Xiaorong Tang",
+        "Le Luo",
+        "Peidong Huang",
+        "Wei Yi",
+        "Nenggui Xu",
+        "Jianhua Liu",
+        "Wenbin Fu"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/32311563/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.3389/fncel.2019.00469",
+    "topic": "Human neurophysiology · Systematic review and meta-analysis",
+    "pmid": "31708744",
+    "verified_metadata": {
+      "date": [
+        2019,
+        10,
+        24
+      ],
+      "journal": "Frontiers in Cellular Neuroscience",
+      "volume": "13",
+      "issue": "",
+      "pages": "469",
+      "title": "Age-Related Changes in the Plasticity of Neural Networks Assessed by Transcranial Magnetic Stimulation With Electromyography: A Systematic Review and Meta-Analysis",
+      "authors": [
+        "Xiaorong Tang",
+        "Peidong Huang",
+        "Yitong Li",
+        "Juanchao Lan",
+        "Zhonghua Yang",
+        "Mindong Xu",
+        "Wei Yi",
+        "Liming Lu",
+        "Lin Wang",
+        "Nenggui Xu"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/31708744/",
+      "language": "en"
+    }
+  },
+  {
+    "doi": "10.1016/j.brs.2018.07.053",
+    "topic": "Human neurophysiology · Case report",
+    "pmid": "30087033",
+    "verified_metadata": {
+      "date": [
+        2018,
+        11,
+        0
+      ],
+      "journal": "Brain Stimulation",
+      "volume": "11",
+      "issue": "6",
+      "pages": "1378-1379",
+      "title": "TMS-induced motor evoked potential in the preliminary diagnosis of intracranial cavernous hemangioma: A case report",
+      "authors": [
+        "Xiaorong Tang",
+        "Minying Li",
+        "Yunlong Xu",
+        "Mindong Xu",
+        "Weipeng Sun",
+        "Guanlu Li",
+        "Nenggui Xu",
+        "Lin Wang"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/30087033/",
+      "language": "en"
+    }
   }
 ]
