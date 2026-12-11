@@ -1,0 +1,30 @@
+name: Content preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate content preview
+        run: python scripts/build_content.py
+      - name: Upload preview for review
+        uses: actions/upload-artifact@v6
+        with:
+          name: content-preview
+          path: content-preview/
+          if-no-files-found: error
+          retention-days: 7

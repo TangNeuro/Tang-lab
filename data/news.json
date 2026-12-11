@@ -1,0 +1,27 @@
+{
+  "home_limit": 3,
+  "news": [
+    {
+      "id": "website-launch",
+      "date": "2026-12",
+      "category": "Lab update",
+      "title": "Tang Lab website goes online",
+      "summary": "Our website brings together our research interests, selected publications and team information. We look forward to sharing our scientific work and academic activities here as the site develops."
+    },
+    {
+      "id": "poulin-lab-presentation",
+      "date": "2026-10-19",
+      "category": "Academic exchange",
+      "title": "Research presentation at the Poulin Lab, McGill University",
+      "summary": "As a visiting scholar at The Neuro, Xiaorong Tang presented his research journey at a Poulin Lab meeting, from clinical evidence and human neurophysiology to experimental studies of neuronal activity and functional recovery after stroke. The presentation also introduced questions about neuronal diversity, astrocytes and circuit plasticity.",
+      "links": [
+        {
+          "label": "Explore our research",
+          "url": "research.html"
+        }
+      ]
+    }
+  ],
+  "journal_intro": "Our reading interests include neural circuits and plasticity, astrocyte biology, neurovascular interactions and experimental approaches to neuromodulation. We are interested not only in what a study finds, but also in how its experimental design supports its conclusions.",
+  "journal_club": []
+}

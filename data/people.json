@@ -1,0 +1,66 @@
+{
+  "lead": {
+    "name": "Xiaorong Tang, PhD",
+    "image": null,
+    "positions": [
+      {
+        "role": "Associate Researcher",
+        "affiliations": [
+          "Guangzhou University of Chinese Medicine",
+          "Guangzhou, China"
+        ]
+      },
+      {
+        "role": "Visiting Scholar (since October 2026)",
+        "affiliations": [
+          "Poulin Lab, The Neuro, McGill University",
+          "Montreal, Canada"
+        ]
+      }
+    ],
+    "bio": [
+      "My training in Chinese medicine and acupuncture led me to questions about how neurological function can be restored after brain injury. I began by studying clinical evidence, including systematic reviews, meta-analyses, evidence mapping and clinical practice guidelines, and then investigated how acupuncture influences human cortical excitability using non-invasive brain stimulation and electrophysiological measurements.",
+      "These experiences motivated my transition towards experimental neuroscience. My current research focuses on neural circuit function and plasticity, astrocyte biology, and the mechanisms by which peripheral stimulation influences brain function. I am especially interested in sensorimotor circuits and the cellular and circuit changes that accompany recovery after ischemic stroke.",
+      "I am currently a visiting scholar in Jean-François Poulin's laboratory at The Neuro, where I am expanding my research in cell-type-specific circuit neuroscience, including dopaminergic systems and their functional organization."
+    ],
+    "links": [
+      {
+        "label": "Research",
+        "url": "research.html"
+      },
+      {
+        "label": "Publications",
+        "url": "publications.html"
+      }
+    ],
+    "training": [
+      {
+        "period": "2026–present",
+        "role": "Visiting Scholar",
+        "institution": "The Neuro, McGill University"
+      },
+      {
+        "period": "2023–2025",
+        "role": "Postdoctoral research",
+        "institution": "Guangzhou University of Chinese Medicine"
+      },
+      {
+        "period": "2020–2023",
+        "role": "PhD, Acupuncture and Tuina",
+        "institution": "Guangzhou University of Chinese Medicine"
+      },
+      {
+        "period": "2017–2020",
+        "role": "Master's degree, Acupuncture and Tuina",
+        "institution": "Guangzhou University of Chinese Medicine"
+      },
+      {
+        "period": "2012–2017",
+        "role": "BMed, Chinese Medicine",
+        "institution": "Guangzhou University of Chinese Medicine"
+      }
+    ]
+  },
+  "team_intro": "We value careful experimental design, open scientific discussion, and the development of independent research skills. Our graduate research spans neural circuits, astrocyte function and neuromodulation.",
+  "members": []
+}
