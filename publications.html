@@ -6,6 +6,111 @@
     <meta name="description" content="Selected publications by Xiaorong Tang and collaborators.">
     <title>Publications | Tang Lab</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Publications-only search tools. Kept outside the generated bibliography. */
+        #publication-tools[hidden], .publication-list [hidden] { display: none !important; }
+        #publication-tools { padding: 0 0 24px; }
+        .publication-controls { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .65fr); gap: 16px; align-items: end; }
+        .publication-control { display: grid; gap: 6px; min-width: 0; }
+        .publication-control label { font-size: 16px; font-weight: 600; color: var(--primary); }
+        .publication-control input, .publication-control select { width: 100%; min-width: 0; height: 46px; padding: 8px 12px; border: 1px solid #a8a8a8; border-radius: 0; font: inherit; font-size: 16px; background: #fff; color: var(--primary); }
+        .publication-control input:focus-visible, .publication-control select:focus-visible, #publication-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .publication-results-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+        #publication-count { margin: 0; color: var(--muted); font-size: 16px; }
+        #publication-clear { padding: 5px 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+        #publication-empty { margin: 18px 0 0; padding: 18px 0; border-top: 1px solid var(--border); color: var(--primary); }
+        .publication-item.last-visible { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+        @media (max-width: 800px) { .publication-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .publication-control:first-child { grid-column: 1 / -1; } }
+        @media (max-width: 480px) { .publication-controls { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+    <script>
+    // Search already-rendered articles; no network request and no duplicate database.
+    document.addEventListener('DOMContentLoaded', () => {
+        const tools = document.getElementById('publication-tools');
+        const search = document.getElementById('publication-search');
+        const topic = document.getElementById('publication-category');
+        const year = document.getElementById('publication-year-filter');
+        const count = document.getElementById('publication-count');
+        const empty = document.getElementById('publication-empty');
+        const clear = document.getElementById('publication-clear');
+        const groups = Array.from(document.querySelectorAll('.publication-list .publication-year'));
+        if (!tools || !search || !topic || !year || !count || !empty || !clear || !groups.length) return;
+
+        const normalize = value => String(value || '').normalize('NFKD')
+            .replace(/\p{M}/gu, '').toLowerCase()
+            .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+        // Map existing topic labels to broad categories; never change original labels.
+        const categories = [
+            ['experimental', 'Experimental neuroscience', /experimental neuroscience|neural circuits|astrocyte biology|neurovascular|therapeutic neuromodulation/],
+            ['human', 'Human neurophysiology', /human neurophysiology/],
+            ['clinical', 'Clinical research', /clinical research|randomized controlled trial|clinical trial/],
+            ['evidence', 'Evidence & guidelines', /evidence|guideline|systematic review|meta analysis|reporting standards/],
+            ['analysis', 'Other methods & analysis', /bibliometric|multi omics|mendelian|research methodology/]
+        ];
+        function categoryFor(label) {
+            const normalized = normalize(label);
+            const category = categories.find(item => item[2].test(normalized));
+            return category ? category[0] : 'other';
+        }
+        const entries = groups.flatMap(group => {
+            const archiveYear = group.querySelector('.year-heading').textContent.trim();
+            return Array.from(group.querySelectorAll('.publication-item')).map(article => {
+                const label = article.querySelector('.publication-topic')?.textContent || '';
+                const links = Array.from(article.querySelectorAll('a[href]')).map(a => a.getAttribute('href')).join(' ');
+                const searchable = normalize(`${archiveYear} ${article.textContent} ${links}`);
+                return { article, group, archiveYear, category: categoryFor(label), searchable };
+            });
+        });
+        if (!entries.length) return;
+        function addOption(select, value, label) {
+            const option = document.createElement('option');
+            option.value = value;
+            option.textContent = label;
+            select.append(option);
+        }
+        for (const [key, label] of [...categories, ['other', 'Other / unclassified']]) {
+            const total = entries.filter(entry => entry.category === key).length;
+            if (total) addOption(topic, key, `${label} (${total})`);
+        }
+        const years = [...new Set(entries.map(entry => entry.archiveYear))].sort((a, b) => Number(b) - Number(a));
+        for (const y of years) addOption(year, y, y);
+
+        function applyFilters() {
+            const words = normalize(search.value).split(' ').filter(Boolean);
+            const selectedTopic = topic.value;
+            const selectedYear = year.value;
+            let visible = 0;
+            for (const entry of entries) {
+                const matches = words.every(word => entry.searchable.includes(word)) &&
+                    (!selectedTopic || entry.category === selectedTopic) &&
+                    (!selectedYear || entry.archiveYear === selectedYear);
+                entry.article.hidden = !matches;
+                entry.article.classList.remove('last-visible');
+                if (matches) visible++;
+            }
+            for (const group of groups) {
+                const matching = Array.from(group.querySelectorAll('.publication-item:not([hidden])'));
+                group.hidden = matching.length === 0;
+                if (matching.length) matching[matching.length - 1].classList.add('last-visible');
+            }
+            count.textContent = `Showing ${visible} of ${entries.length} publications`;
+            empty.hidden = visible !== 0;
+        }
+        search.addEventListener('input', applyFilters);
+        topic.addEventListener('change', applyFilters);
+        year.addEventListener('change', applyFilters);
+        clear.addEventListener('click', () => {
+            search.value = '';
+            topic.value = '';
+            year.value = '';
+            applyFilters();
+            search.focus();
+        });
+        applyFilters();
+        tools.hidden = false;
+    });
+    </script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +137,28 @@
             <h1>Publications</h1>
             <p>Publications by Xiaorong Tang and collaborators, spanning experimental neuroscience, human neurophysiology, clinical research and evidence synthesis.</p>
             <p class="publication-scope">This bibliography includes work from earlier training and collaborative settings, as well as more recent research.</p>
+        </section>
+        <!-- Search tools remain outside the list regenerated by build_publications.py. -->
+        <section id="publication-tools" aria-label="Search and filter publications" hidden>
+            <div class="publication-controls">
+                <div class="publication-control">
+                    <label for="publication-search">Search publications</label>
+                    <input type="search" id="publication-search" placeholder="Title, author, journal or DOI" autocomplete="off">
+                </div>
+                <div class="publication-control">
+                    <label for="publication-category">Research area</label>
+                    <select id="publication-category"><option value="">All research areas</option></select>
+                </div>
+                <div class="publication-control">
+                    <label for="publication-year-filter">Year</label>
+                    <select id="publication-year-filter"><option value="">All years</option></select>
+                </div>
+            </div>
+            <div class="publication-results-row">
+                <p id="publication-count" role="status" aria-live="polite" aria-atomic="true"></p>
+                <button type="button" id="publication-clear">Clear filters</button>
+            </div>
+            <p id="publication-empty" hidden>No publications match these filters. Try another search or clear the filters.</p>
         </section>
         <section class="publication-list" aria-label="Selected publications">
             <section class="publication-year" aria-labelledby="year-2026">
