@@ -7,7 +7,7 @@ import re
 from html import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://tangneuro.github.io/Tang-lab/'
+BASE = 'https://tangneurolab.org/'
 PAGES = {
     'index.html': (
         'Tang Lab | Xiaorong Tang | Neuroscience & Brain Recovery',

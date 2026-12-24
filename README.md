@@ -19,7 +19,7 @@ in functional recovery after brain injury.
 
 ## Website
 
-[Visit Tang Lab](https://tangneuro.github.io/Tang-lab/)
+[Visit Tang Lab](https://tangneurolab.org/)
 
 ## Affiliation
 
