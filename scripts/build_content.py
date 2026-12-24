@@ -274,33 +274,74 @@ def render_training(lead):
 GROUPS = ('Graduate students', 'Research staff', 'Alumni', 'Collaborators')
 
 
+
+
 def render_team(data):
     members = items(data, 'members')
     grouped = {group: [] for group in GROUPS}
     seen = set()
+
     for member in members:
         mid = slug(string(member, 'id'))
+
         if mid in seen:
             raise ValueError(f'Duplicate member id: {mid}')
         seen.add(mid)
+
         group = string(member, 'group')
         if group not in grouped:
             raise ValueError(f'Unknown group: {group}; use one of {GROUPS}')
+
         photo = image_tag(member, 'member-photo')
-        interests = ' &middot; '.join(escape(x) for x in strings(member, 'interests'))
-        interest_line = f'<p class="profile-affiliation">{interests}</p>' if interests else ''
-        bio = '\n'.join(f'<p>{escape(p)}</p>' for p in strings(member, 'bio'))
+
+        interests = ' &middot; '.join(
+            escape(x) for x in strings(member, 'interests')
+        )
+
+        interest_line = (
+            '<div class="member-interests">'
+            '<strong>Research interests</strong>'
+            f'<p>{interests}</p>'
+            '</div>'
+        ) if interests else ''
+
+        bio = '\n'.join(
+            f'<p>{escape(p)}</p>'
+            for p in strings(member, 'bio')
+        )
+
+        note = member.get('lab_note', '')
+        note_html = (
+            '<blockquote class="member-lab-note">'
+            f'<p>{escape(note)}</p>'
+            '</blockquote>'
+        ) if note else ''
+
         grouped[group].append(f'''<article class="member-profile profile-layout" id="member-{mid}">
-    <div>
+    <div class="member-image">
         {photo}
         <h4 class="member-name">{escape(string(member, 'name'))}</h4>
         <p class="profile-role">{escape(string(member, 'role'))}</p>
-        {interest_line}
     </div>
-    <div class="profile-bio">{bio}<div class="profile-links">{links(member)}</div></div>
+    <div class="profile-bio">
+        {bio}
+        {interest_line}
+        {note_html}
+        <div class="profile-links">{links(member)}</div>
+    </div>
 </article>''')
-    groups = '\n'.join('<h3>' + escape(group) + '</h3>\n' + '\n'.join(grouped[group]) for group in GROUPS if grouped[group])
-    placeholder = '' if members else '<p>Member profiles will be added as they are prepared.</p>'
+
+    groups = '\n'.join(
+        '<h3>' + escape(group) + '</h3>\n'
+        + '\n'.join(grouped[group])
+        for group in GROUPS if grouped[group]
+    )
+
+    placeholder = (
+        '' if members
+        else '<p>Member profiles will be added as they are prepared.</p>'
+    )
+
     return f'''<section class="editorial-section" aria-labelledby="team-heading">
     <div class="split-layout">
         <h2 id="team-heading" class="section-heading">Our team</h2>
