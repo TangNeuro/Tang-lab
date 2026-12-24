@@ -21,9 +21,9 @@ PAGES = {
     'publications.html': (
         'Selected Publications | Xiaorong Tang | Tang Lab',
         'Selected publications by Xiaorong Tang and collaborators in experimental neuroscience, human neurophysiology, clinical research and evidence synthesis.'),
-    'news.html': (
-        'News & Journal Club | Tang Lab',
-        'Research updates, academic exchanges and journal club activities from Tang Lab.'),
+        'news.html': (
+        'News & Lab Life | Tang Lab',
+        'Research updates, academic exchanges, journal club activities and everyday life at Tang Lab.'),
 }
 
 HEAD = re.compile(r'<head\b[^>]*>.*?</head\s*>', re.I | re.S)
