@@ -1,7 +1,11 @@
+
 {
   "lead": {
     "name": "Xiaorong Tang, PhD",
-    "image": null,
+    "image": {
+      "path": "images/people/xiaorong-tang.png",
+      "alt": "Portrait of Xiaorong Tang"
+    },
     "positions": [
       {
         "role": "Associate Researcher",
@@ -25,12 +29,16 @@
     ],
     "links": [
       {
-        "label": "Research",
-        "url": "research.html"
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=4FYLFykAAAAJ&hl=en"
       },
       {
-        "label": "Publications",
-        "url": "publications.html"
+        "label": "ORCID",
+        "url": "https://orcid.org/0000-0003-4129-7544"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/xiaorong-tang-18b48a429/"
       }
     ],
     "training": [
@@ -62,5 +70,154 @@
     ]
   },
   "team_intro": "We value careful experimental design, open scientific discussion, and the development of independent research skills. Our graduate research spans neural circuits, astrocyte function and neuromodulation.",
-  "members": []
+
+"members": [
+  {
+    "id": "wenwen-zhang",
+    "name": "Wenwen Zhang",
+    "group": "Graduate students",
+    "role": "PhD Student",
+    "image": {
+      "path": "images/people/wenwen-zhang.jpg",
+      "alt": "Portrait of Wenwen Zhang"
+    },
+    "interests": [
+      "Neural circuits",
+      "Acupuncture stimulation",
+      "Motor recovery"
+    ],
+    "bio": [
+      "Wenwen joined the doctoral program in Acupuncture and Tuina in 2024. Her research investigates the neurobiological basis of acupuncture-induced motor recovery after stroke, with particular interests in stimulation parameters, acupoint specificity and neural circuits.",
+      "Outside the lab, she enjoys reading history and exploring philosophy."
+    ],
+    "lab_note": "The person who keeps our lab running smoothly. If you need to order something, you probably know whom to ask — and it's not me.",
+    "links": []
+  },
+  {
+    "id": "yaru-wen",
+    "name": "Yaru Wen",
+    "group": "Graduate students",
+    "role": "Master's Student",
+    "image": {
+      "path": "images/people/yaru-wen.jpg",
+      "alt": "Portrait of Yaru Wen"
+    },
+    "interests": [
+      "Neurovascular unit",
+      "Astrocyte biology",
+      "Two-photon imaging"
+    ],
+    "bio": [
+      "Yaru received her undergraduate training at Shaanxi University of Chinese Medicine. Her current research uses awake in vivo two-photon imaging to investigate neurovascular changes after stroke and their responses to electroacupuncture.",
+      "She enjoys reading, photography and traveling."
+    ],
+    "lab_note": "Always full of energy and curiosity. When there is a new technique to explore, Yaru is often the first to give it a try.",
+    "links": []
+  },
+  {
+    "id": "wenqing-peng",
+    "name": "Wenqing Peng",
+    "group": "Graduate students",
+    "role": "Master's Student",
+    "image": {
+      "path": "images/people/wenqing-peng.jpg",
+      "alt": "Portrait of Wenqing Peng"
+    },
+    "interests": [
+      "Stroke",
+      "Neuroprotection",
+      "Experimental neuroscience"
+    ],
+    "bio": [
+      "Wenqing studies the neuroprotective mechanisms of acupuncture in stroke, combining animal models with molecular biology approaches. She is interested in understanding traditional therapeutic practices through modern neuroscience.",
+      "In her free time, she enjoys listening to music and reading."
+    ],
+    "lab_note": "An independent thinker who enjoys working through ideas at her own pace, preferably from the comfort of home.",
+    "links": []
+  },
+  {
+    "id": "keke-meng",
+    "name": "Keke Meng (Kayla)",
+    "group": "Graduate students",
+    "role": "Master's Student",
+    "image": {
+      "path": "images/people/keke-meng.png",
+      "alt": "Portrait of Keke Meng"
+    },
+    "interests": [
+      "Vascular cognitive impairment",
+      "Neural circuits",
+      "Neuromodulation"
+    ],
+    "bio": [
+      "Keke received her undergraduate training at Henan University of Chinese Medicine. Her research focuses on the neural circuit mechanisms underlying vascular cognitive impairment and the effects of electroacupuncture on cognitive function.",
+      "Outside research, she enjoys calligraphy, photography and reading."
+    ],
+    "lab_note": "Few things bring out Kayla's productivity quite like a deadline. Her ability to get things done when it matters is always impressive.",
+    "links": []
+  },
+  {
+    "id": "meichi-ke",
+    "name": "Meichi Ke (Kate)",
+    "group": "Graduate students",
+    "role": "Master's Student",
+    "image": {
+      "path": "images/people/meichi-ke.png",
+      "alt": "Meichi Ke working in the laboratory"
+    },
+    "interests": [
+      "Stroke",
+      "Motor recovery",
+      "Acupuncture mechanisms"
+    ],
+    "bio": [
+      "Meichi received her undergraduate training at Chengdu University of Traditional Chinese Medicine. Her current research investigates the mechanisms through which acupuncture may promote motor recovery after stroke.",
+      "She enjoys listening to music and swimming."
+    ],
+    "lab_note": "Hardworking, sharp, and one of the people we can always count on. If it involves behavioral experiments, Kate probably already knows how to do it.",
+    "links": []
+  },
+  {
+    "id": "siyun-chen",
+    "name": "Siyun Chen (Serena), PhD",
+    "group": "Alumni",
+    "role": "PhD Graduate",
+    "image": {
+      "path": "images/people/siyun-chen.jpg",
+      "alt": "Graduation photograph of Siyun Chen"
+    },
+    "interests": [
+      "Astrocyte biology",
+      "Electrophysiology",
+      "Motor recovery"
+    ],
+    "bio": [
+      "A PhD graduate of Guangzhou University of Chinese Medicine, Serena's research focuses on motor dysfunction after stroke and the role of astrocytes in neural recovery. Her scientific toolkit includes patch-clamp, in vivo electrophysiology and optogenetic neuromodulation.",
+      "Beyond the lab, Serena is a curious soul who finds joy in life's little wonders. Her hobbies are ever-changing (long-term commitment is still a work in progress!), but she never runs out of things to be curious about — whether it's a delicious meal, a beautiful view, or a spontaneous adventure. After all, sometimes, the smallest things take up the most room in your heart."
+    ],
+    "lab_note": "One of the founding members of our lab and our resident electrophysiology guru. Looking for somewhere good to eat or something fun to do? She's also the first person you should ask.",
+    "links": []
+  },
+  {
+    "id": "gwenna-cheng",
+    "name": "Gwenna Cheng",
+    "group": "Alumni",
+    "role": "Master's Graduate",
+    "image": {
+      "path": "images/people/gwenna-cheng.jpg",
+      "alt": "Portrait of Gwenna Cheng"
+    },
+    "interests": [
+      "Cellular signaling",
+      "Mechanosensation",
+      "Two-photon imaging"
+    ],
+    "bio": [
+      "Gwenna completed her master's training at Guangzhou University of Chinese Medicine, with interdisciplinary research experience in neuroscience and acupuncture. She is particularly interested in cellular signaling and mechanosensory processes.",
+      "During her time in Tang Lab, she developed hands-on experience in awake in vivo two-photon calcium imaging and an interest in pursuing mechanistic neuroscience research."
+    ],
+    "lab_note": "An Outstanding Graduate and, according to reliable sources within the lab, quite possibly the university's most dedicated Mayday fan.",
+    "links": []
+  }
+]
 }
