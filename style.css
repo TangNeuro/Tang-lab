@@ -659,3 +659,9 @@ section[aria-labelledby="training-heading"] .training-row {
         margin-top: 24px;
     }
 }
+/* Education and training: mentor information */
+
+.training-list dd span {
+    white-space: pre-line;
+    line-height: 1.7;
+}
