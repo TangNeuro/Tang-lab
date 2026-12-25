@@ -42,32 +42,32 @@
       }
     ],
     "training": [
-      {
-        "period": "2026–present",
-        "role": "Visiting Scholar",
-        "institution": "The Neuro, McGill University"
-      },
-      {
-        "period": "2023–2025",
-        "role": "Postdoctoral research",
-        "institution": "Guangzhou University of Chinese Medicine"
-      },
-      {
-        "period": "2020–2023",
-        "role": "PhD, Acupuncture and Tuina",
-        "institution": "Guangzhou University of Chinese Medicine"
-      },
-      {
-        "period": "2017–2020",
-        "role": "Master's degree, Acupuncture and Tuina",
-        "institution": "Guangzhou University of Chinese Medicine"
-      },
-      {
-        "period": "2012–2017",
-        "role": "BMed, Chinese Medicine",
-        "institution": "Guangzhou University of Chinese Medicine"
-      }
-    ]
+  {
+    "period": "2026–present",
+    "role": "Visiting Scholar",
+    "institution": "The Neuro, McGill University\nHost PI: Jean-François Poulin"
+  },
+  {
+    "period": "2023–2025",
+    "role": "Postdoctoral research",
+    "institution": "Guangzhou University of Chinese Medicine\nMentor: Prof. Aijun Liu"
+  },
+  {
+    "period": "2020–2023",
+    "role": "PhD, Acupuncture and Tuina",
+    "institution": "Guangzhou University of Chinese Medicine\nSupervisor: Prof. Nenggui Xu"
+  },
+  {
+    "period": "2017–2020",
+    "role": "Master's degree, Acupuncture and Tuina",
+    "institution": "Guangzhou University of Chinese Medicine\nSupervisor: Prof. Nenggui Xu"
+  },
+  {
+    "period": "2012–2017",
+    "role": "BMed, Chinese Medicine",
+    "institution": "Guangzhou University of Chinese Medicine"
+  }
+]
   },
   "team_intro": "We value careful experimental design, open scientific discussion, and the development of independent research skills. Our graduate research spans neural circuits, astrocyte function and neuromodulation.",
 
@@ -179,7 +179,7 @@
   },
   {
     "id": "siyun-chen",
-    "name": "Siyun Chen (Serena), PhD",
+    "name": "Siyun Chen (Serena)",
     "group": "Alumni",
     "role": "PhD Graduate",
     "image": {
