@@ -665,3 +665,40 @@ section[aria-labelledby="training-heading"] .training-row {
     white-space: pre-line;
     line-height: 1.7;
 }
+/* ==================================================
+   Undergraduate Researchers
+   ================================================== */
+
+.undergraduate-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+    row-gap: 0;
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+}
+
+.undergraduate-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 768px) {
+    .undergraduate-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+    }
+}
+
+@media (max-width: 420px) {
+    .undergraduate-list {
+        grid-template-columns: 1fr;
+    }
+}
